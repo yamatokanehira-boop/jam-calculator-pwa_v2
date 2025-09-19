@@ -1,0 +1,9 @@
+{
+  "name": "フルーツジャム計算機（40°・pH≤3.7）",
+  "short_name": "ジャム計算",
+  "start_url": "./index.html?v=20250919",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6f61",
+  "icons": []
+}

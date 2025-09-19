@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>フルーツジャム計算機（40°・pH≤3.7版）</title>
+  <meta name="description" content="果物の正味重量(kg)・糖度(Brix)・pHから、目標: 糖度40°/pH≤3.7 を満たすグラニュー糖・レモン果汁・ペクチン量と煮詰め時間を計算" />
+  <link rel="manifest" href="manifest.json?v=20250919" />
+  <meta name="theme-color" content="#ff6f61" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Ctext y='0.9em' font-size='100'%3E%F0%9F%8D%93%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=20250919">
+</head>
+<body>
+  <header class="app-header">
+    <h1>フルーツジャム計算機</h1>
+    <span class="badge">目標: 糖度40° / pH≤3.7</span>
+    <button id="shareBtn" class="ghost">共有</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>入力</h2>
+
+      <div class="field">
+        <label for="fruit">フルーツの種類</label>
+        <select id="fruit">
+          <option value="strawberry">イチゴ</option>
+          <option value="blueberry">ブルーベリー</option>
+          <option value="raspberry">ラズベリー</option>
+          <option value="apple">りんご</option>
+          <option value="peach">もも</option>
+          <option value="sumomo">すもも</option>
+          <option value="lafrance">ラ・フランス</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="kg">果物の正味重量（kg）</label>
+        <input id="kg" type="number" inputmode="decimal" step="0.1" min="0.1" placeholder="例: 8.0" />
+        <small class="hint">※ 皮・芯・種などを除いた可食部の重量</small>
+      </div>
+
+      <div class="field">
+        <label for="brix">果物の糖度（Brix, °）</label>
+        <input id="brix" type="number" inputmode="decimal" step="0.1" min="5" max="25" placeholder="例: 12.0" />
+        <small class="hint">※ 屈折計などの実測値が望ましい。未計測の場合は下表の目安を参考に。</small>
+      </div>
+
+      <div class="field">
+        <label for="ph">果物の pH（目安）</label>
+        <input id="ph" type="number" inputmode="decimal" step="0.1" min="2.5" max="5.5" placeholder="例: 3.8" />
+        <small class="hint">※ pHメーター実測推奨。pH 3.7 以下が保存の目安。</small>
+      </div>
+
+      <div class="field">
+        <label>ペクチン添加率（正味重量に対して）</label>
+        <div class="segmented">
+          <input type="radio" id="pec05" name="pectin" value="0.5">
+          <label for="pec05">0.5%</label>
+          <input type="radio" id="pec10" name="pectin" value="1.0" checked>
+          <label for="pec10">1%</label>
+          <input type="radio" id="pec20" name="pectin" value="2.0">
+          <label for="pec20">2%</label>
+        </div>
+        <small class="hint">※ とろみ付与・煮詰め時間短縮・歩留まり向上のため</small>
+      </div>
+
+      <div class="actions">
+        <button id="calcBtn" class="primary">計算する</button>
+        <button id="printBtn" class="secondary">印刷 / PDF</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>結果</h2>
+      <div id="results" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>参考：フルーツの目安値（糖度・pH）</summary>
+        <div class="grid notes">
+          <div><b>イチゴ</b><br>糖度 7–12° / pH 3.2–3.8</div>
+          <div><b>ブルーベリー</b><br>糖度 10–15° / pH 3.1–3.5</div>
+          <div><b>ラズベリー</b><br>糖度 8–12° / pH 3.0–3.6</div>
+          <div><b>りんご</b><br>糖度 11–15° / pH 3.2–3.8</div>
+          <div><b>もも</b><br>糖度 9–14° / pH 3.3–4.0</div>
+          <div><b>すもも</b><br>糖度 10–14° / pH 2.8–3.6</div>
+          <div><b>ラ・フランス</b><br>糖度 12–16° / pH 3.3–4.0</div>
+        </div>
+        <small class="hint">※ 実際の数値は産地・熟度で変動します。目標は最終製品で糖度40°・pH≤3.7。</small>
+      </details>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>業務用IHかくはん鍋(〜15kg)想定 | オフライン(PWA)対応 | v2025.09.19</small>
+  </footer>
+
+  <script src="app.js?v=20250919"></script>
+</body>
+</html>
